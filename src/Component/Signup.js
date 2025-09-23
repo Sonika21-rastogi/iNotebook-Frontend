@@ -10,12 +10,9 @@ const Signup = (props) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const {name, email, password, cpassword} = credential;
+    const {name, email, password} = credential;
     
-  if(password !== cpassword){
-    props.showAlert("Passwords do not match", "danger");
-    return;
-  }
+  
     const response = await fetch("https://inotebook-backend-1-j1r1.onrender.com/api/auth/createuser", {
       method: "POST",
       headers: {
